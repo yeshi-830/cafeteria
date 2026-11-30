@@ -3,7 +3,7 @@ interface MenuItem {
   price_cents: number; prep_minutes: number; available: number;
 }
 interface InventoryItem {
-  d: number; name: string; category: string; quantity: number;
+  id: number; name: string; category: string; quantity: number;
   unit: string; reorder_level: number; updated_at: string;
 }
 interface RecipeIngredient {
