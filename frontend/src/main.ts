@@ -878,7 +878,7 @@ $("#restock-form").addEventListener("submit", async (event: SubmitEvent) => {
 $("#login-form").addEventListener("submit", async (event: SubmitEvent) => {
   event.preventDefault();
   const form = event.currentTarget as HTMLFormElement;
-  cont submit = $('button[type="submit"]', form);
+  const submit = $('button[type="submit"]', form);
   const values = new FormData(form);
   submit.disabled = true;
   try {
