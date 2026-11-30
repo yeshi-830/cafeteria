@@ -873,7 +873,7 @@ $("#restock-form").addEventListener("submit", async (event: SubmitEvent) => {
   } finally {
     submit.disabled = false;
   }
-});
+
 
 $("#login-form").addEventListener("submit", async (event: SubmitEvent) => {
   event.preventDefault();
