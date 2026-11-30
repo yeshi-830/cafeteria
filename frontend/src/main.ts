@@ -875,7 +875,7 @@ $("#restock-form").addEventListener("submit", async (event: SubmitEvent) => {
   }
 });
 
-("#login-form").addEventListener("submit", async (event: SubmitEvent) => {
+$("#login-form").addEventListener("submit", async (event: SubmitEvent) => {
   event.preventDefault();
   const form = event.currentTarget as HTMLFormElement;
   const submit = $('button[type="submit"]', form);
