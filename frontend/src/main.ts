@@ -847,7 +847,7 @@ $("#recipe-form").addEventListener("submit", async (event: SubmitEvent) => {
   } catch (error) {
     showError($("#recipe-error"), error);
   } finally {
-    submit.disabled = true;
+    submit.disabled = false;
   }
 });
 
