@@ -880,7 +880,7 @@ $("#login-form").addEventListener("submit", async (event: SubmitEvent) => {
   const form = event.currentTarget as HTMLFormElement;
   const submit = $('button[type="submit"]', form);
   const values = new FormData(form);
-  submit.disabled = true;
+  submit.disabled = true
   try {
     const result = await api<{ user: User }>("/api/auth/login", {
       method: "POST",
