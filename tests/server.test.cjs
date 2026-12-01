@@ -463,7 +463,7 @@ test("manages recipes, deducts ingredient stock, restores cancelled orders, and 
 });
 
 
-tes("dashboard revenue and popular items include only ready or completed orders in the last week", async () => {
+test("dashboard revenue and popular items include only ready or completed orders in the last week", async () => {
   const dashboard = await request("/api/dashboard");
   assert.equal(dashboard.body.weeklySales.length, 7);
   assert.ok(dashboard.body.weeklySales.every((day) => Number.isInteger(day.revenueCents)));
