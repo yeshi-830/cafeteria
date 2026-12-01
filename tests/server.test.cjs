@@ -455,7 +455,7 @@ test("manages recipes, deducts ingredient stock, restores cancelled orders, and 
   // Failed orders must not change inventory.
   const finalInventory = await request("/api/inventory");
 
-  const finalQuantity = finalInventory.body.find(
+  const finalQuantity = finalInventory.body.find
     (item) => item.id === inventoryId,
   ).quantity;
 
