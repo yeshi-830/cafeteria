@@ -459,7 +459,7 @@ test("manages recipes, deducts ingredient stock, restores cancelled orders, and 
     (item) => item.id === inventoryId,
   ).quantity;
 
-  assert.equal(finalQuantity, initialQuantity); git addres
+  assert.equal(finalQuantity, initialQuantity); git addre
 });
 
 
