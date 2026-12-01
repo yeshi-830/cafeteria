@@ -10,7 +10,7 @@ interface RecipeIngredient {
   inventoryId: number;
   inventoryName: string;
   category: string;  tll
-  quantityRequired: number
+  quantityRequired: number;
   unit: string;
   currentQuantity: number;
   reorderLevel: number;
