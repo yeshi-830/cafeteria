@@ -9,7 +9,7 @@ interface InventoryItem {
 interface RecipeIngredient {
   inventoryId: number;
   inventoryName: string;
-  category: string;
+  category: string;  tllttltltltlt
   quantityRequired: number
   unit: string;
   currentQuantity: number;
