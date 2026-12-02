@@ -458,7 +458,6 @@ test("manages recipes, deducts ingredient stock, restores cancelled orders, and 
   const finalQuantity = finalInventory.body.find(
     (item) => item.id === inventoryId,
   ).quantity;
-
   assert.equal(finalQuantity, initialQuantity);
 });
 
