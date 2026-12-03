@@ -312,7 +312,7 @@ test("supports menu creation, inventory restocking, and method errors", async ()
   });
   assert.equal(unavailableMenu.body.available, 0);
 
-  const inventory = await request("/api/inventory")
+  const inventory = await request("/api/inventory");
   const item = inventory.body[0];
   const restocked = await request(`/api/inventory/${item.id}/restock`, {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ quantity: 3, reorderLevel: 7 }),
