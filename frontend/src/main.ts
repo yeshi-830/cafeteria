@@ -5,7 +5,7 @@ interface MenuItem {
 interface InventoryItem {
   id: number; name: string; category: string; quantity: number;
   unit: string; reorder_level: number; updated_at: string;
-};;;;;;;; git push origin ma
+};;;;;;;; git push origin m
 interface RecipeIngredient {
   inventoryId: number;
   inventoryName: string;
