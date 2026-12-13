@@ -24,6 +24,7 @@ interface RecipeResponse {
 interface Order {
   id: number; order_number: string; customer_name: string; table_number: string;
   status: string; total_cents: number; created_at: string; item_count: number; items: string | null;
+  payment_method: string; payment_status: string; payment_reference: string; payment_phone: string;
 }
 interface User {
   id: number; username: string; displayName: string; role: "admin" | "manager" | "staff";
@@ -199,12 +200,13 @@ function nextAction(status: string) {
 
 function orderRow(order: Order, withAction = false) {
   const action = nextAction(order.status);
+  const payment = `<span class="payment-method">${escapeHtml(order.payment_method || "Cash")}</span><span class="payment-status ${order.payment_status === "Paid" ? "paid" : "unpaid"}">${escapeHtml(order.payment_status || "Unpaid")}</span>`;
   const controls = withAction && action
     ? `<div class="order-actions"><button class="row-action" data-order-id="${order.id}" data-next-status="${action.next}">${action.label}</button><button class="row-action cancel-order" data-order-id="${order.id}" data-next-status="Cancelled" aria-label="Cancel ${escapeHtml(order.order_number)}">Cancel</button></div>`
     : "";
   return `<tr>
     <td><span class="order-number">${escapeHtml(order.order_number)}</span></td>
-    <td class="customer-cell">${escapeHtml(order.customer_name)}${order.table_number ? `<span class="table-number"> · Table ${escapeHtml(order.table_number)}</span>` : ""}</td>
+    <td class="customer-cell">${escapeHtml(order.customer_name)}${order.table_number ? `<span class="table-number"> · Table ${escapeHtml(order.table_number)}</span>` : ""}<span class="order-payment">${payment}</span></td>
     <td class="items-cell" title="${escapeHtml(order.items || "")}">${escapeHtml(order.items || "No items")}</td>
     <td>${escapeHtml(compactTime(order.created_at))}</td>
     <td>${statusBadge(order.status)}</td>
@@ -411,10 +413,24 @@ function updateOrderTotal() {
   $("#order-total").textContent = money(total);
 }
 
+function updatePaymentFields() {
+  const method = $("#payment-method").value;
+  const electronic = method !== "Cash";
+  $("#payment-reference-field").hidden = !electronic;
+  $("#payment-phone-field").hidden = method !== "Telebirr";
+  const referenceInput = $('input[name="paymentReference"]', $("#payment-reference-field"));
+  const phoneInput = $('input[name="paymentPhone"]', $("#payment-phone-field"));
+  referenceInput.required = electronic;
+  phoneInput.required = method === "Telebirr";
+  if (!electronic) referenceInput.value = "";
+  if (method !== "Telebirr") phoneInput.value = "";
+}
+
 async function openOrderDialog() {
   try {
     if (!state.menu.length) state.menu = await api<MenuItem[]>("/api/menu");
     $("#order-form").reset();
+    updatePaymentFields();
     $("#order-error").textContent = "";
     $("#order-lines").innerHTML = orderLine();
     updateOrderTotal();
@@ -719,6 +735,7 @@ document.addEventListener("change", (event) => {
   if (!(event.target instanceof Element)) return;
   const target: any = event.target;
   if (target.matches("#order-filter")) { state.ordersPage = 1; loadOrders(); }
+  if (target.matches("#payment-method")) updatePaymentFields();
   if (target.matches("#restock-item")) {
     const item = state.inventory.find((entry) => entry.id === Number(target.value));
     $("#restock-reorder-level").value = item?.reorder_level ?? "";
@@ -752,6 +769,9 @@ $("#order-form").addEventListener("submit", async (event: SubmitEvent) => {
       body: JSON.stringify({
         customerName: form.get("customerName"),
         tableNumber: form.get("tableNumber"),
+        paymentMethod: form.get("paymentMethod"),
+        paymentReference: form.get("paymentReference"),
+        paymentPhone: form.get("paymentPhone"),
         items,
       }),
     });

@@ -83,6 +83,22 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON order_items(order_id);
 `);
 
+const orderColumns = db.prepare("PRAGMA table_info(orders)").all() as Array<{ name: string }>;
+const orderColumnNames = new Set(orderColumns.map((column) => column.name));
+
+if (!orderColumnNames.has("payment_method")) {
+  db.exec("ALTER TABLE orders ADD COLUMN payment_method TEXT NOT NULL DEFAULT 'Cash'");
+}
+if (!orderColumnNames.has("payment_status")) {
+  db.exec("ALTER TABLE orders ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'Unpaid'");
+}
+if (!orderColumnNames.has("payment_reference")) {
+  db.exec("ALTER TABLE orders ADD COLUMN payment_reference TEXT NOT NULL DEFAULT ''");
+}
+if (!orderColumnNames.has("payment_phone")) {
+  db.exec("ALTER TABLE orders ADD COLUMN payment_phone TEXT NOT NULL DEFAULT ''");
+}
+
 function localTimestamp(date = new Date()): string {
   const datePart = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   const timePart = `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}:${String(date.getSeconds()).padStart(2, "0")}`;

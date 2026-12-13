@@ -258,7 +258,13 @@
         </div>
         <div class="form-section-label"><span>Order items</span><button class="text-button" type="button" id="add-order-line"><svg><use href="#icon-plus"/></svg> Add item</button></div>
         <div class="order-lines" id="order-lines"></div>
-        <div class="order-total"><span>Order total</span><strong id="order-total">$0.00</strong></div>
+        <div class="order-total"><span>Order total</span><strong id="order-total">ETB 0.00</strong></div>
+        <div class="form-section-label"><span>Payment</span></div>
+        <div class="form-grid">
+          <label class="form-field"><span>Payment method</span><select name="paymentMethod" id="payment-method" required><option value="Cash">Cash (Birr)</option><option value="Telebirr">Telebirr</option><option value="CBE Birr">CBE Birr</option><option value="Bank transfer">Bank transfer</option></select></label>
+          <label class="form-field" id="payment-reference-field" hidden><span>Transaction reference</span><input name="paymentReference" maxlength="100" placeholder="e.g. FT123456789"></label>
+          <label class="form-field" id="payment-phone-field" hidden><span>Mobile number <em>Telebirr only</em></span><input name="paymentPhone" type="tel" inputmode="tel" maxlength="20" placeholder="e.g. 0911 234 567"></label>
+        </div>
         <div class="form-error" id="order-error" role="alert"></div>
         <div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog="order-dialog">Cancel</button><button class="button button-primary" type="submit">Place order <svg><use href="#icon-arrow"/></svg></button></div>
       </form>

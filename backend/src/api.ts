@@ -23,6 +23,7 @@ function localTimestamp(date = new Date()) {
 
 const orderSelect = `
   SELECT o.id, o.order_number, o.customer_name, o.table_number, o.status, o.total_cents, o.created_at,
+         o.payment_method, o.payment_status, o.payment_reference, o.payment_phone,
          COALESCE(SUM(oi.quantity), 0) AS item_count,
          GROUP_CONCAT(oi.item_name || ' × ' || oi.quantity, ', ') AS items
   FROM orders o
@@ -290,6 +291,26 @@ export async function handleApi(
       ? ""
       : requireText(String(body.tableNumber), "Table number", 20);
 
+    const paymentMethod = body.paymentMethod === undefined || body.paymentMethod === null
+      ? "Cash"
+      : requireText(String(body.paymentMethod), "Payment method", 30);
+    if (!["Cash", "Telebirr", "CBE Birr", "Bank transfer"].includes(paymentMethod)) {
+      throw Object.assign(new Error("Choose a valid payment method"), { status: 400 });
+    }
+    const paymentReference = body.paymentReference === undefined || body.paymentReference === null
+      ? ""
+      : requireText(String(body.paymentReference), "Payment reference", 100);
+    const paymentPhone = body.paymentPhone === undefined || body.paymentPhone === null
+      ? ""
+      : requireText(String(body.paymentPhone), "Mobile number", 20);
+    if (paymentMethod !== "Cash" && !paymentReference) {
+      throw Object.assign(new Error("Enter the transaction reference for electronic payment"), { status: 400 });
+    }
+    if (paymentMethod === "Telebirr" && !paymentPhone) {
+      throw Object.assign(new Error("Enter the mobile number used for Telebirr"), { status: 400 });
+    }
+    const paymentStatus = paymentMethod === "Cash" ? "Unpaid" : "Paid";
+
     if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 30) {
       throw Object.assign(new Error("Choose between 1 and 30 menu items"), { status: 400 });
     }
@@ -327,13 +348,20 @@ export async function handleApi(
 
     try {
       const result = db.prepare(
-        "INSERT INTO orders (order_number, customer_name, table_number, status, total_cents, created_at) VALUES (?, ?, ?, 'Received', ?, ?)",
+        `INSERT INTO orders
+          (order_number, customer_name, table_number, status, total_cents, created_at,
+           payment_method, payment_status, payment_reference, payment_phone)
+         VALUES (?, ?, ?, 'Received', ?, ?, ?, ?, ?, ?)`,
       ).run(
         `PENDING-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         customer,
         table,
         total,
         localTimestamp(),
+        paymentMethod,
+        paymentStatus,
+        paymentReference,
+        paymentPhone,
       );
 
       const orderId = Number(result.lastInsertRowid);

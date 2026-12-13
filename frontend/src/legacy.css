@@ -269,6 +269,11 @@ tbody tr:last-child td { border-bottom: 0; }
 .remove-line { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #f0e9e7; border-radius: 6px; background: #fff; color: #bf8372; font-size: 15px; }
 .order-total { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding: 12px 0; border-top: 1px solid #edf0ed; color: #78867d; font-size: 10px; }
 .order-total strong { color: #2e4838; font: 700 17px "Manrope", sans-serif; }
+.order-payment { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+.payment-method { color: #7d8c82; font-size: 8px; }
+.payment-status { display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 6px; font-size: 7px; font-weight: 700; }
+.payment-status.paid { background: #edf6ef; color: #3e8053; }
+.payment-status.unpaid { background: #fbf1e8; color: #a36f32; }
 .form-error { min-height: 0; margin: 0; color: #b95d4d; font-size: 9px; }
 .form-error:not(:empty) { margin: 8px 0; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
