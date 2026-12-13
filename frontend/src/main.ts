@@ -25,7 +25,7 @@ interface Order {
   id: number; order_number: string; customer_name: string; table_number: string;
   status: string; total_cents: number; created_at: string; item_count: number; items: string | null;
   payment_method: string; payment_status: string; payment_reference: string; payment_phone: string;
-}
+}wdddddddd
 interface User {
   id: number; username: string; displayName: string; role: "admin" | "manager" | "staff";
 }
