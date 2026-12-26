@@ -20,7 +20,7 @@ interface RecipeResponse {
   menuItem: MenuItem;
   ingredients: RecipeIngredient[];
 }
-zxc
+zx
 interface Order {
   id: number; order_number: string; customer_name: string; table_number: string;
   status: string; total_cents: number; created_at: string; item_count: number; items: string | null;
